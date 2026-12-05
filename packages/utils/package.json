@@ -1,0 +1,33 @@
+{
+	"name": "@repo/utils",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./error": {
+			"types": "./src/error.ts",
+			"import": "./src/error.ts",
+			"default": "./src/error.ts"
+		},
+		"./result": {
+			"types": "./src/result.ts",
+			"import": "./src/result.ts",
+			"default": "./src/result.ts"
+		},
+		"./timeout": {
+			"types": "./src/timeout.ts",
+			"import": "./src/timeout.ts",
+			"default": "./src/timeout.ts"
+		}
+	},
+	"scripts": {
+		"clean": "git clean -xdf .cache .turbo node_modules",
+		"typecheck": "tsc --noEmit",
+		"test": "bun test src"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:"
+	}
+}

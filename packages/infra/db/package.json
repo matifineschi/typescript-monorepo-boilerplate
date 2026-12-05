@@ -1,0 +1,74 @@
+{
+	"name": "@repo/db",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"clean": "git clean -xdf .cache .turbo dist node_modules",
+		"build": "bun build src/migrate.ts --outdir dist --target bun",
+		"typecheck": "tsc --noEmit",
+		"test": "bun test src --pass-with-no-tests",
+		"test:integration": "bun test --preload ./test-setup.integration.ts tests/integration",
+		"db:bootstrap": "SKIP_ENV_VALIDATION=1 bun run ./bootstrap.ts",
+		"db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+		"db:migrate": "bunx drizzle-kit migrate --config=drizzle.config.ts",
+		"db:release": "bun run ./src/migrate.ts",
+		"db:push": "drizzle-kit push"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"drizzle-kit": "^0.31.11",
+		"typescript": "catalog:"
+	},
+	"exports": {
+		"./env": {
+			"types": "./src/env.ts",
+			"import": "./src/env.ts",
+			"default": "./src/env.ts"
+		},
+		"./client": {
+			"types": "./src/client.ts",
+			"import": "./src/client.ts",
+			"default": "./src/client.ts"
+		},
+		"./operations/users": {
+			"types": "./src/operations/users.ts",
+			"import": "./src/operations/users.ts",
+			"default": "./src/operations/users.ts"
+		},
+		"./operations/user-auth": {
+			"types": "./src/operations/user-auth.ts",
+			"import": "./src/operations/user-auth.ts",
+			"default": "./src/operations/user-auth.ts"
+		},
+		"./errors": {
+			"types": "./src/errors.ts",
+			"import": "./src/errors.ts",
+			"default": "./src/errors.ts"
+		},
+		"./transaction": {
+			"types": "./src/transaction.ts",
+			"import": "./src/transaction.ts",
+			"default": "./src/transaction.ts"
+		},
+		"./testing/database": {
+			"types": "./src/testing/database.ts",
+			"import": "./src/testing/database.ts",
+			"default": "./src/testing/database.ts"
+		},
+		"./operations/health": {
+			"types": "./src/operations/health.ts",
+			"import": "./src/operations/health.ts",
+			"default": "./src/operations/health.ts"
+		}
+	},
+	"dependencies": {
+		"@repo/env": "workspace:*",
+		"@repo/logger": "workspace:*",
+		"@repo/utils": "workspace:*",
+		"@t3-oss/env-core": "catalog:",
+		"drizzle-orm": "^0.45.4",
+		"postgres": "catalog:",
+		"zod": "catalog:"
+	}
+}

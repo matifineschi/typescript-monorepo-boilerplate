@@ -1,0 +1,12 @@
+{
+	"extends": "@repo/typescript-config/base.json",
+	"compilerOptions": {
+		"rootDir": "src",
+		"outDir": "dist",
+		"types": ["bun-types", "node"],
+		"module": "ESNext",
+		"moduleResolution": "bundler"
+	},
+	"include": ["src"],
+	"exclude": ["node_modules", "dist"]
+}

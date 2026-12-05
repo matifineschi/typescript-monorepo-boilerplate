@@ -1,0 +1,14 @@
+/*
+ * The design system's stylesheets, in cascade-layer order:
+ *   reset.css  -> @layer reset
+ *   astryx.css -> @layer astryx-base   (component styles)
+ *   theme.css  -> @layer astryx-theme  (token overrides)
+ *
+ * Order is load-bearing and fails silently when wrong. This file must also be
+ * the FIRST stylesheet the page loads, because it is what names the layers --
+ * see apps/web/app/layout.tsx, where it is the first import.
+ */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/theme-neutral/fonts.css";

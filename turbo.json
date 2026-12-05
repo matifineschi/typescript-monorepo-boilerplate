@@ -1,0 +1,72 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"ui": "tui",
+	"globalEnv": ["NODE_ENV", "SKIP_ENV_VALIDATION"],
+	"globalDependencies": ["**/.env.example"],
+	"tasks": {
+		"build": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": [".next/**", "!.next/cache/**", "dist/**"],
+			"env": [
+				"NEXT_PUBLIC_*",
+				"BACKUP_*",
+				"BUCKET_BACKUP_*",
+				"POSTGRES_*",
+				"RESTORE_CHECK_*",
+				"SOURCE_S3_*",
+				"WORK_DIR",
+				"BETTER_AUTH_SECRET",
+				"BETTER_AUTH_URL",
+				"CORS_ORIGIN",
+				"DATABASE_*",
+				"LOG_LEVEL",
+				"PORT",
+				"QUEUE_PREFIX",
+				"REDIS_URL",
+				"STORAGE_*",
+				"WORKER_CONCURRENCY",
+				"EMAIL_*",
+				"RESEND_API_KEY"
+			]
+		},
+		"typecheck": {
+			"dependsOn": ["^typecheck"]
+		},
+		"test": {
+			"dependsOn": [],
+			"outputs": []
+		},
+		"test:integration": {
+			"cache": false,
+			"passThroughEnv": [
+				"BACKUP_*",
+				"BUCKET_BACKUP_*",
+				"POSTGRES_*",
+				"RESTORE_CHECK_*",
+				"SOURCE_S3_*",
+				"WORK_DIR",
+				"BETTER_AUTH_SECRET",
+				"BETTER_AUTH_URL",
+				"DATABASE_*",
+				"LOG_LEVEL",
+				"QUEUE_PREFIX",
+				"REDIS_URL",
+				"STORAGE_*",
+				"TEST_DATABASE_ADMIN_URL",
+				"TEST_LOG_LEVEL",
+				"TEST_REDIS_URL",
+				"TEST_STORAGE_ENDPOINT",
+				"EMAIL_*",
+				"RESEND_API_KEY"
+			]
+		},
+		"clean": {
+			"cache": false
+		},
+		"dev": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}

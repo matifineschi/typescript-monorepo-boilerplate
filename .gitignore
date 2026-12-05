@@ -1,0 +1,60 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Local env files. The broad `.env.*` matters: enumerating only .env.local,
+# .env.development.local etc. would leave a stray apps/api/.env.production
+# tracked. Every .env.example is the contract and stays committed.
+.env
+.env.*
+!.env.example
+
+# Drizzle migrations. The schema in packages/infra/db/src/schema is the source
+# of truth; the SQL under packages/infra/db/migrations is a local artefact that
+# `bun run --filter @repo/db db:bootstrap` regenerates from it. A migration
+# generated from this template's schema belongs to the project that adopts the
+# template, not to the template itself.
+#
+# IN YOUR PROJECT: delete this entry. Once a migration has been applied to a
+# real database it must be committed — regenerating it changes its checksum and
+# drizzle's __drizzle_migrations table stops matching.
+packages/infra/db/migrations/
+
+# Worktrees created by Claude Code live inside the tracked .claude directory.
+.claude/worktrees/
+
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+.next/
+out/
+build
+dist
+
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local safety copies taken before a big refactor. Keep them if you like —
+# just never commit one: a tarball of the tree is the easiest way to push
+# something to a public repo that was never meant to be there.
+.backup-*/
+.backup-*.tar.gz
+.backup-*.tgz
+.backup-*.zip
+
+# Misc
+.DS_Store
+*.pem

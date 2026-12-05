@@ -1,0 +1,37 @@
+{
+	"name": "web",
+	"version": "0.1.0",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "next dev --port 3000",
+		"build": "next build",
+		"start": "next start",
+		"typecheck": "next typegen && tsc --noEmit"
+	},
+	"dependencies": {
+		"@astryxdesign/core": "catalog:",
+		"@repo/auth": "workspace:*",
+		"@repo/db": "workspace:*",
+		"@repo/email": "workspace:*",
+		"@repo/env": "workspace:*",
+		"@repo/features": "workspace:*",
+		"@repo/queues": "workspace:*",
+		"@repo/ui": "workspace:*",
+		"@stylexjs/stylex": "catalog:",
+		"@t3-oss/env-nextjs": "catalog:",
+		"better-auth": "^1.7.22",
+		"lucide-react": "^1.72.0",
+		"next": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"typescript": "catalog:"
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"name": "workers",
+	"version": "0.1.0",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "bun run --hot src/index.ts",
+		"build": "bun build src/index.ts --outdir dist --target bun",
+		"start": "bun run dist/index.js",
+		"typecheck": "tsc --noEmit",
+		"test": "bun test src --pass-with-no-tests",
+		"test:integration": "bun test --preload ./test-setup.integration.ts tests/integration"
+	},
+	"dependencies": {
+		"@repo/email": "workspace:*",
+		"@repo/env": "workspace:*",
+		"@repo/features": "workspace:*",
+		"@repo/logger": "workspace:*",
+		"@repo/queues": "workspace:*",
+		"@repo/storage": "workspace:*",
+		"@t3-oss/env-core": "catalog:",
+		"bullmq": "^6.7.5",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:"
+	}
+}

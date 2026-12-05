@@ -1,0 +1,32 @@
+{
+	"name": "@repo/ui",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"clean": "git clean -xdf .cache .turbo dist node_modules",
+		"dev": "tsc -p tsconfig.json --watch",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "*",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"typescript": "catalog:"
+	},
+	"exports": {
+		"./globals.css": "./src/globals.css",
+		"./providers": "./src/providers.tsx",
+		"./theme": "./src/theme.ts"
+	},
+	"dependencies": {
+		"@astryxdesign/core": "catalog:",
+		"@astryxdesign/theme-neutral": "catalog:",
+		"@stylexjs/stylex": "catalog:"
+	},
+	"peerDependencies": {
+		"next": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:"
+	}
+}
